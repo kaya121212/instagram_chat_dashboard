@@ -47,9 +47,7 @@ const postComments = async () => {
         comment: comment.value,
         timeStamp: serverTimestamp()
     });
-    setTimeout(() => {
-        comment.value = "";
-    }, 1000)
+    comment.value = "";
 };
 // comments
 watchEffect(() => {
