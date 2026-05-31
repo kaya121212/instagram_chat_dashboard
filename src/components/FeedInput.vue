@@ -37,7 +37,7 @@ async function sendPost() {
     if (selectedImage.value) {
         loading.value = true;
         let sentImage;
-        const imageReference = storageRef(storage, `images/${new Date().getTime()} - ${selectedImage.name}`);
+        const imageReference = storageRef(storage, `images/${new Date().getTime()} - ${selectedImage.value.name}`);
         const snap = await uploadBytes(imageReference, selectedImage.value);
         const downloadImageUrl = await getDownloadURL(storageRef(storage, snap.ref.fullPath));
         sentImage = downloadImageUrl
