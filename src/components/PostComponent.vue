@@ -47,9 +47,7 @@ const postComments = async () => {
         comment: comment.value,
         timeStamp: serverTimestamp()
     });
-    setTimeout(() => {
-        comment.value = "";
-    }, 1000)
+    comment.value = "";
 };
 // comments
 watchEffect(() => {
@@ -77,7 +75,7 @@ watchEffect(() => {
     return () => unsubscribe();
 });
 watchEffect(() => {
-    isLiked.value = likes.value.findIndex((post) => post.id === auth.currentUser.uid) !== -1;
+    isLiked.value = likes.value.findIndex((post) => post.id === auth.currentUser?.uid) !== -1;
 })
 // like functionality
 const likePost = async () => {

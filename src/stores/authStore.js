@@ -40,6 +40,7 @@ export const useAuthStore = defineStore({
             this.userToken = null;
             localStorage.removeItem("token");
             localStorage.removeItem("profile");
+            localStorage.removeItem("username");
         },
 
         async saveProfileImage(profile) {
