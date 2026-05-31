@@ -17,12 +17,11 @@ const router = useRouter();
 watchEffect(() => {
     getDoc(doc(db, "users", authToken)).then((docSnap) => {
         if (docSnap.exists()) {
-            firebaseData.value.push(docSnap.data());
-            firebaseData.value.forEach((data) => {
-                username.value = data.username;
-                email.value = data.email;
-                userData.value.push(data);
-            })
+            const data = docSnap.data();
+            firebaseData.value = [data];
+            userData.value = [data];
+            username.value = data.username;
+            email.value = data.email;
         }
     });
 });
@@ -51,7 +50,7 @@ const handleSubmit = async () => {
     if (response) {
         if (profileData.selectedImage) {
             try {
-                if (userData.value?.avatarPath) {
+                if (userData.value[0]?.avatarPath) {
                     await deleteObject(storageRef(storage, userData.value.avatarPath));
                 };
 
